@@ -1,0 +1,16 @@
+{
+  "updated_at": "YYYY-MM-DD",
+  "active_campaigns": [],
+  "managed_session_policy": {
+    "rule": "仅纳管标题或派发指令带有明确任务编号的会话；未编号探索性会话产物仅作只读证据引用，不自动唤醒或改写任务状态。"
+  },
+  "concurrency_policy": {
+    "dev_sessions": "按真实依赖与共享文件边界动态并行，不设固定人头上限。",
+    "prod_resources": "涉及生产库/外部服务的查询与导入保持固定低速、超时预算与显式授权，绝不随开发并发放开。"
+  },
+  "reporting_policy": {
+    "mode": "event_driven_push",
+    "triggers": ["stage_done", "blocked", "ready_for_review", "completed"],
+    "note": "停用频繁打断执行上下文的定时轮询；员工在触发点发送一次标准化精简 JSON 回执。"
+  }
+}

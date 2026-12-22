@@ -1,0 +1,13 @@
+{
+  "name": "task-governance",
+  "displayName": "主管–员工任务制工程协作",
+  "version": "1.0.0",
+  "description": "面向跨周、多服务、涉生产高风险大项目的主管–员工任务制协作插件：提供文件系统状态机、七态 DAG 校验脚本、L1/L2/L3 风险分级复核、反口头完成锁与事件驱动精简回执。",
+  "homepage": "https://github.com/jweicai/task-governance",
+  "repository": "https://github.com/jweicai/task-governance.git",
+  "suggestedPrompts": [
+    "用主管–员工任务制帮我初始化这个项目的任务治理骨架",
+    "作为主管按 L1/L2/L3 风险分级复核当前待审任务并生成看板",
+    "作为员工完成当前任务留证、跑通本地校验锁并生成精简 JSON 回执"
+  ]
+}
