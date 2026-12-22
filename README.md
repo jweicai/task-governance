@@ -106,12 +106,20 @@ Agent 会自动建好 `00-项目任务总控.md`、`scripts/manage_tasks.py`、`
 
 ---
 
-## 五、包含内容
+## 五、行业实战手册示例
+
+- **跨境电商运营**：[亚马逊 / 速卖通运营「主管–员工任务制」实战使用手册](examples/amazon-aliexpress-ops-guide.md)（含大促备战、新品冷启动、促销防叠加与广告预算熔断 L1/L2/L3 范例）
+
+---
+
+## 六、包含内容
 
 ```text
 task-governance/
 ├── plugin.json                            # Antigravity 插件清单
 ├── rules/AGENTS.md                        # 通用常驻协作红线（启用插件后默认生效）
+├── examples/
+│   └── amazon-aliexpress-ops-guide.md     # 亚马逊 / 速卖通运营实战使用手册
 └── skills/
     ├── task-bootstrap/                    # 冷启动：按项目类型初始化目录骨架、模板与校验脚本
     │   ├── SKILL.md
