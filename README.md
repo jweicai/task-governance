@@ -73,20 +73,21 @@ Agent 会自动建好 `00-项目任务总控.md`、`scripts/manage_tasks.py`、`
 
 打开 `tasks/README.md`，即可看到所有**“可立即推进（依赖已满足）”**的任务。
 
-### 第 3 步：开启多 Agent 并行执行（两种方式）
+### 第 3 步：主管直接创建并派发员工下属并行干活（无需 `/teamwork`）
 
-> **Antigravity 重要说明**：普通会话之间不支持跨会话直接发消息，也不能从普通会话自动新建外部独立会话。所有状态与回执均通过工作区**共享文件**（`task.json`、`receipt.json`、`validation.md`）交接。
+> **核心协作机制**：不用去敲 `/teamwork`（会弹出冗长访谈问卷），也不用你手动开一堆窗口。直接就在**主管会话**里下指令，主管会通过原生 Subagent（`define_subagent` / `invoke_subagent`）自己创建并并行拉起多个“员工下属”，每个下属按 `worker-delivery` 纪律在各自 `change_boundary` 内干活，干完自动把证据写进 `validation.md`、把精简 JSON 回执落盘到 `tasks/<TASK_ID>/receipt.json` 并通过消息回报给主管。
 
-- **方式 A（推荐，多个可见 Agent 协作）**：直接在输入框使用 **`/teamwork`** 命令开启多 Agent 协作模式，由主管拆任务并派发给多个可见的协作成员并行推进，各成员按 `worker-delivery` 在各自 `change_boundary` 内交付并把回执落盘到 `tasks/<TASK_ID>/receipt.json`。
-- **方式 B（手动多会话 + 共享文件交接）**：由你手动新开独立会话（或在单会话中逐卡推进），发给它一句：
+在主管会话里直接说：
 
-> 作为员工推进 `OPS-002`。先读 `tasks/OPS-002/task.json` 和 `progress.md`，严格在 `change_boundary` 内产出方案/物料并完成自检，把证据写进 `validation.md`、更新 `task.json` 为 `待主管复核`、跑通 `python3 scripts/manage_tasks.py`，并把标准化精简 JSON 回执写入 `tasks/OPS-002/receipt.json`。
+> 作为主管，请为当前可并行的任务（如 `OPS-001`、`OPS-002`）分别创建独立员工下属（Subagent）并行推进。要求每个下属严格遵守 `worker-delivery` 与各自的 `change_boundary`，完成后落盘 `validation.md` 和 `receipt.json`、跑通 `python3 scripts/manage_tasks.py` 并向你回报。
 
-### 第 4 步：主管按 L1 / L2 / L3 分级复核
+*(如果某些宿主工具不支持 Subagent，也可退化为手动开独立窗口 + 共享文件 `tasks/<TASK_ID>/receipt.json` 交接。)*
 
-在 `/teamwork` 协作中由主管直接复核，或回到你的主管会话说一句（主管会自动读取共享目录里的 `tasks/README.md` 与 `tasks/*/receipt.json`，无需手动复制粘贴大段聊天记录）：
+### 第 4 步：主管自动收件并按 L1 / L2 / L3 分级复核
 
-> 作为主管读取当前共享文件与 `待主管复核` 任务的 `receipt.json`，按 L1/L2/L3 风险级别检查证据，给出通过、打回或转入 `已上线观察` 的结论，并刷新看板。
+下属完成后会自动向主管回传精简 JSON 回执（同时落盘在 `tasks/<TASK_ID>/receipt.json`），你只需在主管会话里确认进展或下达复核指令：
+
+> 作为主管复核下属提交的回执与 `待主管复核` 任务，按 L1/L2/L3 风险级别检查证据：L1 直接放行、L2 抽查口径与指纹、L3 整理待我拍板的变更与止损摘要；不合格的直接发消息打回给原下属补齐，并刷新看板。
 
 - **L1（低风险）**：调研盘点、文档/文案初稿、素材整理、本地自测 → 脚本/清单自验通过即放行，不逐批卡审。
 - **L2（中风险）**：内部定稿、公共模板/主口径/契约修改、预发布/灰测 → 抽查口径一致性、版本号与短窗验证。
