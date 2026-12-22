@@ -26,16 +26,16 @@ STATES = (
 )
 RISK_TIERS = ('L1', 'L2', 'L3')
 DEFAULT_CONFIG = {
-    'project_name': '工程任务治理项目',
+    'project_name': '多 Agent 任务治理项目',
     'task_prefix': 'TASK',
     'goal': '请在 tasks/project.json 中补充本项目核心目标与显式排除范围。',
     'phases': [
-        'P1 盘点与基线',
-        'P2 底座与契约',
-        'P3 核心改造',
-        'P4 集成与发布',
-        'P5 验收与退出',
-        'P6 下线与结项',
+        'P1 调研与基线',
+        'P2 方案与契约',
+        'P3 核心执行',
+        'P4 联调与预演',
+        'P5 发布与观察',
+        'P6 复盘与收尾',
     ],
     'deprecated_terms': [],
     'max_task_json_bytes': 16384,
@@ -184,7 +184,7 @@ def render(tasks, config):
         '|---:|' + '---:|' * len(STATES),
         f'| {len(tasks)} | ' + ' | '.join(str(counts[s]) for s in STATES) + ' |',
         '',
-        '> 完成数量仅代表登记任务卡数量，不代表对象覆盖率、工时或整体生产迁移百分比。',
+        '> 完成数量仅代表登记任务卡数量，不代表最终业务目标达成度、工时或整体交付百分比。',
         '',
     ]
 
@@ -266,7 +266,7 @@ def render(tasks, config):
             f"- **阶段**：{t['phase']}",
             f"- **更新日期**：{t.get('updated_at', '未记录')}",
             f"- **前置依赖**：{'、'.join(t.get('dependencies', [])) or '无'}",
-            f"- **代码/配置边界**：{t['change_boundary']}",
+            f"- **修改/交付边界**：{t['change_boundary']}",
             '',
             '## 目标与范围',
             '',

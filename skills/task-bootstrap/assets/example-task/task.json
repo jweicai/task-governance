@@ -1,7 +1,7 @@
 {
   "id": "{{TASK_PREFIX}}-001",
-  "title": "项目现状盘点与首批战役拆解",
-  "phase": "P1 盘点与基线",
+  "title": "项目现状调研与首批战役拆解",
+  "phase": "P1 调研与基线",
   "status": "待开始",
   "risk_tier": "L1",
   "owner": "",
@@ -9,11 +9,11 @@
   "dependencies": [],
   "parent_id": "",
   "required_children": [],
-  "change_boundary": "仅限 docs/ 与 tasks/{{TASK_PREFIX}}-001/，不修改业务代码与生产配置",
-  "scope": "盘点目标系统涉及的仓库、服务、数据对象与外部依赖，划定排除范围并拆解首批可闭环子任务。",
+  "change_boundary": "仅限 docs/ 与 tasks/{{TASK_PREFIX}}-001/，不修改其他共享资产与线上配置",
+  "scope": "盘点项目目标涉及的业务范围、关键资产、渠道/系统与外部依赖，划定排除边界并拆解首批可闭环子任务。",
   "acceptance": [
-    "产出完整的对象/服务清单与明确排除边界",
-    "首批改造任务卡已建档并通过 python3 scripts/manage_tasks.py 校验"
+    "产出完整的目标清单与明确排除边界",
+    "首批执行任务卡已建档并通过 python3 scripts/manage_tasks.py 校验"
   ],
   "artifacts": [
     "tasks/{{TASK_PREFIX}}-001/design.md",
@@ -26,5 +26,5 @@
   "blocker": "",
   "verified_at": "",
   "review_note": "",
-  "next_action": "领取本卡，完成现状盘点并拆解 P2/P3 首批任务卡"
+  "next_action": "领取本卡，完成现状调研并拆解后续阶段首批任务卡"
 }
