@@ -9,9 +9,9 @@
     "external_resources": "涉及外部发布渠道、预算/资金消耗、线上系统负载或接口配额的操作保持硬限流、止损上限与显式授权，绝不随并行会话数盲目放开。"
   },
   "reporting_policy": {
-    "mode": "coordinator_subagent_and_shared_receipt",
+    "mode": "swarm_board_and_shared_receipt",
     "receipt_file": "tasks/<TASK_ID>/receipt.json",
     "triggers": ["stage_done", "blocked", "ready_for_review", "completed"],
-    "note": "由主管直接通过原生 Subagent（invoke_subagent）创建并派发员工下属并行执行（不依赖 /teamwork 访谈）。员工在触发点将标准化精简 JSON 回执落盘至 tasks/<TASK_ID>/receipt.json 并回报给主管；停用频繁打断上下文的定时轮询。"
+    "note": "在 Antigravity 中优先使用 /swarm 可见多 Agent 协作：主管按任务卡拉起命名员工下属，员工在触发点将精简 JSON 回执同时落盘至 tasks/<TASK_ID>/receipt.json 并在 Swarm 消息板 @coordinator 公开回报；批次完成后释放下属，跨周状态由 tasks/ 持久化承接。"
   }
 }

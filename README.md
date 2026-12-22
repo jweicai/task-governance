@@ -73,21 +73,21 @@ Agent 会自动建好 `00-项目任务总控.md`、`scripts/manage_tasks.py`、`
 
 打开 `tasks/README.md`，即可看到所有**“可立即推进（依赖已满足）”**的任务。
 
-### 第 3 步：主管直接创建并派发员工下属并行干活（无需 `/teamwork`）
+### 第 3 步：用 `/swarm` 让主管拉起多个可见员工并行干活（推荐）
 
-> **核心协作机制**：不用去敲 `/teamwork`（会弹出冗长访谈问卷），也不用你手动开一堆窗口。直接就在**主管会话**里下指令，主管会通过原生 Subagent（`define_subagent` / `invoke_subagent`）自己创建并并行拉起多个“员工下属”，每个下属按 `worker-delivery` 纪律在各自 `change_boundary` 内干活，干完自动把证据写进 `validation.md`、把精简 JSON 回执落盘到 `tasks/<TASK_ID>/receipt.json` 并通过消息回报给主管。
+> **Antigravity 最佳协作方式**：既不弹 `/teamwork` 的 6 道访谈问卷，也不像后台 Subagent 那样黑盒不可见。直接在输入框以 **`/swarm`** 开头下指令，主管就会在**实时可见的 Swarm 协作面板**里按任务卡拉起命名小弟（如 `ops-001`、`ops-002`）并行推进——你能实时看到花名册、谁在 `working`/谁在 `waiting`、以及所有派单与回报消息。
 
-在主管会话里直接说：
+直接发送：
 
-> 作为主管，请为当前可并行的任务（如 `OPS-001`、`OPS-002`）分别创建独立员工下属（Subagent）并行推进。要求每个下属严格遵守 `worker-delivery` 与各自的 `change_boundary`，完成后落盘 `validation.md` 和 `receipt.json`、跑通 `python3 scripts/manage_tasks.py` 并向你回报。
+> `/swarm` 作为主管，请为当前可并行的任务（如 `OPS-001`、`OPS-002`）分别拉起命名员工下属并行推进。要求每个下属严格遵守 `worker-delivery` 与各自的 `change_boundary`，完成后落盘 `validation.md` 和 `tasks/<任务号>/receipt.json`、跑通 `python3 scripts/manage_tasks.py`，并在共享消息板 `@coordinator` 回报精简 JSON 回执。
 
-*(如果某些宿主工具不支持 Subagent，也可退化为手动开独立窗口 + 共享文件 `tasks/<TASK_ID>/receipt.json` 交接。)*
+*(跨周大项目心法：把 Swarm 当作“本周批次的执行班组”，把 `tasks/` 当作“跨周永久档案室”——本批任务验收落盘后收工释放小弟，下周开新 `/swarm` 读 `00-项目任务总控.md` 与 `tasks/README.md` 即可无缝接力。在不支持 `/swarm` 的其他 AI 工具中，则退化为手动开窗口 + 共享文件 `receipt.json` 交接。)*
 
-### 第 4 步：主管自动收件并按 L1 / L2 / L3 分级复核
+### 第 4 步：主管在消息板自动收件并按 L1 / L2 / L3 分级复核
 
-下属完成后会自动向主管回传精简 JSON 回执（同时落盘在 `tasks/<TASK_ID>/receipt.json`），你只需在主管会话里确认进展或下达复核指令：
+小弟在 Swarm 消息板 `@coordinator` 回报后会自动唤醒主管（回执同步落盘在 `tasks/<TASK_ID>/receipt.json`）：
 
-> 作为主管复核下属提交的回执与 `待主管复核` 任务，按 L1/L2/L3 风险级别检查证据：L1 直接放行、L2 抽查口径与指纹、L3 整理待我拍板的变更与止损摘要；不合格的直接发消息打回给原下属补齐，并刷新看板。
+> 作为主管复核下属提交的回执与 `待主管复核` 任务，按 L1/L2/L3 风险级别检查证据：L1 直接放行、L2 抽查口径与指纹、L3 整理待我拍板的变更与止损摘要；不合格的直接在消息板 `@原下属` 打回补齐，并刷新看板。
 
 - **L1（低风险）**：调研盘点、文档/文案初稿、素材整理、本地自测 → 脚本/清单自验通过即放行，不逐批卡审。
 - **L2（中风险）**：内部定稿、公共模板/主口径/契约修改、预发布/灰测 → 抽查口径一致性、版本号与短窗验证。
